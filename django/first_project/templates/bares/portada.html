@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block titulo %}Bares — De tapeo por Cádiz{% endblock %}
+
+{% block contenido %}
+<h2>General</h2>
+<p>Número total de bares: {{ bares|length }}</p>
+
+<h2>Separados por barrio</h2>
+<ul>
+	{% for barrio, total in cantidad.items %}
+		<li>
+			— {{ barrio }}: {{total}}
+		</li>
+		{% empty %}
+			<li>No hay bares (todavía).</li>
+	{% endfor %}
+</ul>
+
+{% endblock %}
