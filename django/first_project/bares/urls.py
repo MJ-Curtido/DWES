@@ -9,4 +9,5 @@ urlpatterns = [
 	path("<int:pk>/plato/", views.plato, name="plato"),
 	path("buscar/", views.buscar, name="buscar"),
 	path("sugerir/", views.sugerir, name="sugerir"),
+	path("sugerir/gracias/", views.sugerencia_enviada, name="sugerencia_enviada"),
 ]

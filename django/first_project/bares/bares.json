@@ -1,7 +1,9 @@
 [
-	{ "id": 1, "nombre": "Casa Felipe", "barrio": "La Viña", "fundado": 2001 },
-	{ "id": 2, "nombre": "El Faro", "barrio": "El Pópulo", "fundado": 2002 },
-	{ "id": 3, "nombre": "Bar Cañailla", "barrio": "La Viña", "fundado": 2003 },
-	{ "id": 4, "nombre": "<b>Bar</b> Inventado", "barrio": "La Viña", "especialidad": "nada", "precio": 0, "fundado": 2004 },
-	{ "id": 5, "nombre": "Bar 'La Esquina' & Co.", "barrio": "El Pópulo", "fundado": 2005 }
+	{ "id": 1, "nombre": "Casa Felipe", "barrio": "La Viña", "especialidad": "tortillitas de camarones", "precio": 18 },
+	{ "id": 2, "nombre": "El Faro", "barrio": "El Pópulo", "especialidad": "choco frito", "precio": 30 },
+	{ "id": 3, "nombre": "Bar Cañailla", "barrio": "La Viña", "especialidad": "cañailla", "precio": 22 },
+	{ "id": 4, "nombre": "Mesón del Aprestador", "barrio": "Santa María", "especialidad": "garbanzos con chocos", "precio": 16 },
+	{ "id": 5, "nombre": "Bar Manu", "barrio": "Caulina", "especialidad": "arroz al curry", "precio": 15 },
+	{ "id": 6, "nombre": "Bar Jorge", "barrio": "Guadalcacín", "especialidad": "burrito", "precio": 10 },
+	{ "id": 7, "nombre": "Bar Andrés", "barrio": "Estación", "especialidad": "lasana", "precio": 50 }
 ]

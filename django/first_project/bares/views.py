@@ -2,6 +2,8 @@ from django.shortcuts import render
 from django.http import HttpResponse, HttpResponseNotFound
 from django.utils.html import escape
 from bares import datos
+from django.shortcuts import redirect
+from django.http import Http404
 
 BARRIOS = ["La Viña", "El Pópulo", "Santa María"]
 
@@ -26,20 +28,24 @@ def inspector(request):
 	)
 
 def buscar(request):
-	termino = request.GET.get("q", "").strip()
-	
-	if termino:
-		resultados = datos.search_bares(termino)
-	else:
-		resultados= datos.get_bares()
+    valores = {"termino": "", "barrio": ""}
+    valores["termino"] = request.GET.get("q", "").strip()
+    valores["barrio"] = request.GET.get("barrio", "").strip()
+        
+    if valores["termino"] or valores["barrio"]:
+        resultados = datos.search_bares(valores["termino"], valores["barrio"])
+    else:
+        resultados= datos.get_bares()
+         
 
-	context = {"resultados": resultados, "q": termino}
-	return render(request, "bares/buscar.html", context)
+    context = {"resultados": resultados, "valores": valores, "barrios": BARRIOS}
+    return render(request, "bares/buscar.html", context)
 
 def detalle(request, pk):
     bar = datos.get_bar(pk)
     if bar is None:
-        return HttpResponseNotFound("No hay ningún bar con ese identificador.")
+        raise Http404("No hay ningún bar con ese identificador.")
+        #return HttpResponseNotFound("No hay ningún bar con ese identificador.")
     return render(request, "bares/detalle.html", {"bar": bar})
 
 def plato(request, pk):
@@ -93,11 +99,12 @@ def sugerir(request):
         errores = validar_sugerencia(valores)
 
         if not errores:
-            resumen = {
-                "nombre": valores["nombre"],
-                "barrio": valores["barrio"],
-                "precio": float(valores["precio"].replace(",", ".")),
-            }
+            # resumen = {
+            #     "nombre": valores["nombre"],
+            #     "barrio": valores["barrio"],
+            #     "precio": float(valores["precio"].replace(",", ".")),
+            # }
+            return redirect('sugerencia_enviada')
 
     contexto = {
         "valores": valores,
@@ -106,3 +113,6 @@ def sugerir(request):
         "barrios": BARRIOS,
     }
     return render(request, "bares/sugerir.html", contexto)
+
+def sugerencia_enviada(request):
+    return render(request, "bares/sugerencia_enviada.html")
