@@ -5,10 +5,10 @@
 
 	<form action="{% url 'buscar' %}" method="get">
 		<label for="q">Término de búsqueda</label>
-		<input type="text" id="q" name="q" value="{{ q }}" />
+		<input type="text" id="q" name="q" value="{{ valores.q }}" />
 		
 		<select name="barrio" id="barrio">
-			<option value="">Elige un barrio</option>
+			<option value="">Todos los barrios</option>
 			{% for barrio in barrios %}
 				<option value="{{barrio}}" {% if barrio == valores.barrio %}selected{% endif %}>{{barrio}}</option>
 			{% endfor %}

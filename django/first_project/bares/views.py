@@ -5,7 +5,7 @@ from bares import datos
 from django.shortcuts import redirect
 from django.http import Http404
 
-BARRIOS = ["La Viña", "El Pópulo", "Santa María"]
+BARRIOS = ["La Viña", "El Pópulo", "Santa María", "Caulina", "Guadalcacín", "Estación"]
 
 def listado(request):
     contexto = {"bares": datos.get_bares()}
@@ -28,12 +28,12 @@ def inspector(request):
 	)
 
 def buscar(request):
-    valores = {"termino": "", "barrio": ""}
-    valores["termino"] = request.GET.get("q", "").strip()
+    valores = {"q": "", "barrio": ""}
+    valores["q"] = request.GET.get("q", "").strip()
     valores["barrio"] = request.GET.get("barrio", "").strip()
         
-    if valores["termino"] or valores["barrio"]:
-        resultados = datos.search_bares(valores["termino"], valores["barrio"])
+    if valores.get("q") or valores.get("barrio"):
+        resultados = datos.search_bares(valores)
     else:
         resultados= datos.get_bares()
          
@@ -58,7 +58,7 @@ def portada(request):
 	quantity = {}
 
 	for bar in datos.get_bares():
-		barrio = bar["barrio"]
+		barrio = bar.get("barrio")
 
 		if barrio in quantity:
 			quantity[barrio] += 1
@@ -70,14 +70,14 @@ def validar_sugerencia(valores):
     """Devuelve la lista de errores de una sugerencia; vacía si es válida."""
     errores = []
 
-    if valores["nombre"] == "":
+    if valores.get("nombre") == "":
         errores.append("Escribe el nombre del bar.")
 
-    if valores["barrio"] not in BARRIOS:
+    if valores.get("barrio") not in BARRIOS:
         errores.append("Elige un barrio de la lista.")
 
     try:
-        precio = float(valores["precio"].replace(",", "."))
+        precio = float(valores.get("precio").replace(",", "."))
     except ValueError:
         precio = None
     if precio is None or not 1 <= precio <= 100:
@@ -100,9 +100,9 @@ def sugerir(request):
 
         if not errores:
             # resumen = {
-            #     "nombre": valores["nombre"],
-            #     "barrio": valores["barrio"],
-            #     "precio": float(valores["precio"].replace(",", ".")),
+            #     "nombre": valores.get("nombre"),
+            #     "barrio": valores.get("barrio"),
+            #     "precio": float(valores.get("precio").replace(",", ".")),
             # }
             return redirect('sugerencia_enviada')
 

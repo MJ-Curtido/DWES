@@ -31,16 +31,16 @@ def search_bares(valores: dict[str, str]) -> list[dict]:
 
     La comparación ignora mayúsculas y minúsculas.
     """
-    termino = valores["termino"]
+    q = valores["q"]
     barrio = valores["barrio"]
     resultados = []
     for bar in BARES:
         # Comprobado funcionamiento con 2 curl:
             # curl "localhost:8000/bares/buscar/?q=bur"
             # curl "localhost:8000/bares/buscar/?q=choco"
-        # TODO: Añadir aquí la condición de si tiene barrio que antes de nada compruebe que está en dicho barrio la búsqueda
-        if normalize(termino) in normalize(bar["nombre"]) or normalize(termino) in normalize(bar['especialidad']):
-            resultados.append(bar)
+            if not barrio or (barrio and barrio == bar.get('barrio')):
+                if normalize(q) in normalize(bar["nombre"]) or normalize(q) in normalize(bar['especialidad']):
+                    resultados.append(bar)
     return resultados
 
 def bares_for_barrio(barrio):

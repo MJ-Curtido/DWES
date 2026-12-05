@@ -9,7 +9,16 @@
         <a href="{% url 'portada' %}">De tapeo por Cádiz</a>
         <nav>
             <a href="{% url 'listado' %}">Bares</a>
+
+            {% comment %} Puede apuntar al otro sin problema porque tenemos {% extends 'base.html' %} en el template de búsqueda {% endcomment %}
+            <form action="{% url 'buscar' %}" method="get">
+                <label for="q">Término de búsqueda</label>
+                <input type="text" id="q" name="q" value="{{ valores.q }}" />
+
+                <button type="submit">Buscar</button>
+	        </form>
         </nav>
+        
     </header>
     <main>
     {% block contenido %}
