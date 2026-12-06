@@ -22,6 +22,8 @@ from debug_toolbar.toolbar import debug_toolbar_urls
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.portada, name="portada"),
+    path('portada-antigua/', views.portada_antigua, name="portada_antigua"),
+    path('explotar/', views.explotar, name="explotar"),
     path('inspector/', views.inspector, name="inspector"),
     path('bares/', include("bares.urls")),
 	path("acerca/", views.info, name="info"),

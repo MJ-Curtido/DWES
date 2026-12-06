@@ -36,7 +36,8 @@ def buscar(request):
         resultados = datos.search_bares(valores)
     else:
         resultados= datos.get_bares()
-         
+
+    # En buscar no se realiza un PRG porque solo hacemos un GET y eso es lo que queremos, que cada vez que se realice cualquier búsqueda, se haga un simple GET de los datos
 
     context = {"resultados": resultados, "valores": valores, "barrios": BARRIOS}
     return render(request, "bares/buscar.html", context)
@@ -66,6 +67,10 @@ def portada(request):
 			quantity[barrio] = 1
 	return render(request, "bares/portada.html", {"bares": datos.get_bares(), "cantidad": quantity})
 
+def portada_antigua(request):
+    # Sirve mucho en webs reales para redirección de páginas que ya no existen y así el usuario no puede acceder a ellas y para mantener SEO de ciertas páginas que se han cambiado
+    return redirect('portada', permanent=True)
+
 def validar_sugerencia(valores):
     """Devuelve la lista de errores de una sugerencia; vacía si es válida."""
     errores = []
@@ -73,15 +78,24 @@ def validar_sugerencia(valores):
     if valores.get("nombre") == "":
         errores.append("Escribe el nombre del bar.")
 
+    if datos.bar_exists(valores.get("nombre")):
+        errores.append("Bar ya existente.")
+
     if valores.get("barrio") not in BARRIOS:
         errores.append("Elige un barrio de la lista.")
 
     try:
-        precio = float(valores.get("precio").replace(",", "."))
+        # El try except sigue siendo obligatorio porque cuando no es entero, el parseo a int hace que lance un error, y el float peta porque se envía en str
+        # precio = float(valores.get("precio").replace(",", "."))
+        precio = int(valores.get("precio").replace(",", "."))
     except ValueError:
         precio = None
     if precio is None or not 1 <= precio <= 100:
-        errores.append("El precio medio debe ser un número entre 1 y 100.")
+        errores.append("El precio medio debe ser un número entero entre 1 y 100.")
+
+    # No sé cómo probar la petición con curl
+    if len(valores.get('comentario')) > 200:
+         errores.append("El comentario no puede superar los 200 caracteres.")
 
     return errores
 
@@ -116,3 +130,10 @@ def sugerir(request):
 
 def sugerencia_enviada(request):
     return render(request, "bares/sugerencia_enviada.html")
+
+def explotar(request):
+    0/0
+
+    return HttpResponse(
+		"<p>Y hace BOOOOM! Ya está aquí la guerra</p>"
+	)

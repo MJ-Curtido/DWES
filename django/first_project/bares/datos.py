@@ -15,23 +15,27 @@ def get_bares():
     """ Devuelve la lista completa de bares. """
     return BARES
 
-def get_bar(identificador: int) -> dict | None:
-    """Devuelve el bar con ese identificador, o None si no existe."""
-    for bar in BARES:
-        if bar["id"] == identificador:
-            return bar
-    return None
-
 def normalize(text):
     text = unicodedata.normalize('NFD', text.casefold())
     return ''.join(char for char in text if not unicodedata.combining(char))
+
+def get_bar(identificador: int) -> dict | None:
+    """Devuelve el bar con ese identificador, o None si no existe."""
+    for bar in BARES:
+        if bar.get("id") == identificador:
+            return bar
+    return None
+
+def bar_exists(name: str) -> bool:
+    # He decidido que no interfieran las mayúsculas ni tíldes porque si no es un lío de nombres de bares
+    return len(list(filter(lambda bar:normalize(bar.get('nombre')) ==normalize(name), BARES))) > 0
 
 def search_bares(valores: dict[str, str]) -> list[dict]:
     """Devuelve los bares cuyo nombre contiene el término.
 
     La comparación ignora mayúsculas y minúsculas.
     """
-    q = valores["q"]
+    q = valores.get("q")
     barrio = valores["barrio"]
     resultados = []
     for bar in BARES:
