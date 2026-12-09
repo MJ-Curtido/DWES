@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Detalle de la ruta de senderismo{% endblock %}
+
+{% block contenido %}
+    <h1>Información de la ruta</h1>
+    <p>Nombre: {{nombre}}</p>
+    <p>Municipio: {{municipio}}</p>
+    <p>Distancia en kilómetros: {{distancia_km}}</p>
+    <p>Dificultad: {{dificultad}}</p>
+    {% if not abierta %}<p>[Cerrada]</p>{% endif %}
+{% endblock %}

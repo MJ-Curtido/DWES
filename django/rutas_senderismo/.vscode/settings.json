@@ -1,0 +1,62 @@
+{
+  // Mata todo el autocompletado automático y palabras ya escritas
+  "editor.quickSuggestions": {
+    "other": "off",
+    "comments": "off",
+    "strings": "off"
+  },
+  "editor.wordBasedSuggestions": "off",
+  "editor.suggestOnTriggerCharacters": false,
+  "editor.inlineSuggest.enabled": false,
+  "editor.snippetSuggestions": "none",
+  "editor.tabCompletion": "off",
+  "editor.acceptSuggestionOnEnter": "off",
+  "editor.acceptSuggestionOnCommitCharacter": false,
+
+  // Desactiva ayudas visuales (parámetros de funciones y popups al pasar el ratón)
+  "editor.parameterHints.enabled": false,
+  "editor.hover.enabled": "off",
+
+  // Desactiva autocierre de llaves, comillas y etiquetas
+  "editor.autoClosingBrackets": "never",
+  "editor.autoClosingQuotes": "never",
+  "editor.autoSurround": "never",
+  "editor.linkedEditing": false,
+  "html.autoClosingTags": false,
+  "javascript.autoClosingTags": false,
+  "typescript.autoClosingTags": false,
+
+  // Desactiva Emmet y sugerencias nativas por lenguaje (incluso con Ctrl+Espacio)
+  "emmet.showExpandedAbbreviation": "never",
+  "emmet.showAbbreviationSuggestions": false,
+  "javascript.suggest.enabled": false,
+  "typescript.suggest.enabled": false,
+  "html.suggest.html5": false,
+  "php.suggest.basic": false,
+
+  // Desactiva subrayados en rojo de error de sintaxis
+  "javascript.validate.enable": false,
+  "typescript.validate.enable": false,
+  "css.validate": false,
+  "html.validate.scripts": false,
+  "html.validate.styles": false,
+
+  // Oculta subrayados amarillos (warnings), azules (info) y marcas en la barra lateral
+  "workbench.colorCustomizations": {
+    "editorWarning.foreground": "#00000000",
+    "editorInfo.foreground": "#00000000",
+    "editorHint.foreground": "#00000000",
+    "editorOverviewRuler.warningForeground": "#00000000",
+    "minimap.warningHighlight": "#00000000",
+    "editorUnnecessaryCode.opacity": "#000000ff"
+  },
+
+  // Quita la bombilla amarilla de sugerencias y los avisos de color en pestañas y explorador
+  "editor.lightbulb.enabled": "off",
+  "problems.decorations.enabled": false,
+
+  // Quita todos los subrayados en rojo
+  "editorError.foreground": "#00000000",
+  "editorOverviewRuler.errorForeground": "#00000000",
+  "minimap.errorHighlight": "#00000000"
+}

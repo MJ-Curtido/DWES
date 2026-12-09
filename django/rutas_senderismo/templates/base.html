@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>{% block titulo %}Rutas de senderismo{% endblock %}</title>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <a href="{% url 'portada' %}">Rutas</a>
+                <a href="{% url 'listado' %}">Lista de rutas</a>
+                <a href="{% url 'buscar' %}">Buscador de rutas</a>
+            </nav>
+        </header>
+        <main>
+            {% block contenido %}Conenido de Rutas{% endblock %}
+        </main>
+    </body>
+</html>

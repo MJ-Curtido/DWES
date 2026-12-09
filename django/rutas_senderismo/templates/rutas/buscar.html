@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Buscador de rutas de senderismo{% endblock %}
+
+{% block contenido %}
+    <h1>Buscador de rutas de senderismo</h1>
+
+    <form action="{% url 'buscar' %}" method="get">
+        <label for="term">Busca la ruta que quieres</label>
+        <input id="term" type="text" name="q" value="{{values.term}}" />
+        
+        <label for="difficulty">Nivel de dificultad</label>
+        <select id="difficulty" name="dif">
+            <option value="">Todos los niveles</option>
+            {% for dif in difficulties %}
+                <option value="{{dif}}" {% if values.difficulty == dif %}selected{% endif %}>{{dif}}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if values.term %}
+        {% if result|length > 0 %}
+            <p>{{result|length}} resultados encontrados</p>
+        {% else %}
+            <p>No se han encontrado resultados</p>
+        {% endif %}
+    {% else %}
+        <p>{{result|length}} rutas en total</p>
+    {% endif %}
+
+    {% if result|length > 0 %}
+        <ul>
+            {% for trail in result %}
+                <li><a href="{% url 'detalle' trail.id %}">{{trail.nombre}} · {{trail.municipio}} —{{trail.distancia_km}} km ({{trail.dificultad}}) {% if not trail.abierta %}[Cerrada]{% endif %}</a></li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

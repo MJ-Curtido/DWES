@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "nombre": "Sendero del Pinsapar",
+        "municipio": "Grazalema",
+        "distancia_km": 10.5,
+        "dificultad": "Media",
+        "abierta": true
+    },
+    {
+        "id": 2,
+        "nombre": "Río Majaceite",
+        "municipio": "El Bosque",
+        "distancia_km": 4.8,
+        "dificultad": "Baja",
+        "abierta": true
+    },
+    {
+        "id": 3,
+        "nombre": "Subida al Torreón",
+        "municipio": "Grazalema",
+        "distancia_km": 6.2,
+        "dificultad": "Alta",
+        "abierta": false
+    },
+    {
+        "id": 4,
+        "nombre": "Garganta Verde",
+        "municipio": "Zahara de la Sierra",
+        "distancia_km": 5.0,
+        "dificultad": "Alta",
+        "abierta": true
+    },
+    {
+        "id": 5,
+        "nombre": "Llanos del Republicano",
+        "municipio": "Villaluenga del Rosario",
+        "distancia_km": 7.4,
+        "dificultad": "Baja",
+        "abierta": true
+    }
+]

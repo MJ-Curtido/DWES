@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Listado de rutas de senderismo{% endblock %}
+
+{% block contenido %}
+    <h1>Listado de rutas de senderismo</h1>
+
+    <ul>
+        {% for trail in trails %}
+            <li><a href="{% url 'detalle' trail.id %}">{{trail.nombre}} · {{trail.municipio}} —{{trail.distancia_km}} km ({{trail.dificultad}}) {% if not trail.abierta %}[Cerrada]{% endif %}</a></li>
+        {% endfor %}
+    </ul>
+{% endblock %}
