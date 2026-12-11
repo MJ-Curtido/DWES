@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>{% block titulo %}De tapeo por Cádiz{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <a href="{% url 'portada' %}">De tapeo por Cádiz</a>
+        <a href="{% url 'portada_antigua' %}">Portada Antigua</a>
+        <a href="{% url 'explotar' %}">Explotar</a>
+        <nav>
+            <a href="{% url 'listado' %}">Bares</a>
+
+            {% comment %} Puede apuntar al otro sin problema porque tenemos {% extends 'base.html' %} en el template de búsqueda {% endcomment %}
+            <form action="{% url 'buscar' %}" method="get">
+                <label for="q">Término de búsqueda</label>
+                <input type="text" id="q" name="q" value="{{ valores.q }}" />
+
+                <button type="submit">Buscar</button>
+	        </form>
+        </nav>
+        
+    </header>
+    <main>
+    {% block contenido %}
+    {% endblock %}
+    </main>
+</body>
+</html>

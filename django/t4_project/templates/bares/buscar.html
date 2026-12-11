@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block titulo %} Buscar - De tapeo por Cádiz {% endblock titulo %}
+{% block contenido %}
+	<h1>Buscar</h1>
+
+	<form action="{% url 'buscar' %}" method="get">
+		<label for="q">Término de búsqueda</label>
+		<input type="text" id="q" name="q" value="{{ valores.q }}" />
+		
+		<select name="barrio" id="barrio">
+			<option value="">Todos los barrios</option>
+			{% for barrio in barrios %}
+				<option value="{{barrio}}" {% if barrio == valores.barrio %}selected{% endif %}>{{barrio}}</option>
+			{% endfor %}
+		</select>
+
+		<button type="submit">Buscar</button>
+	</form>
+
+	{% if q %}
+	<p>{{ resultados|length }} resultado{{ resultados|length|pluralize }} para «{{ q }}»</p>
+	{% else %}
+	<p>Mostrando los {{ resultados|length }} bares de la guía.</p>
+	{% endif %}
+
+	<ul>
+		{% for bar in resultados %}
+		<li>
+			<a href="{% url 'detalle' bar.id %}">{{ bar.nombre }}</a>
+			— {{ bar.barrio }}
+		</li>
+		{% empty %}
+		<li>Ningún bar coincide con la búsqueda realizada.</li>
+		{% endfor %}
+	</ul>
+{% endblock contenido %}

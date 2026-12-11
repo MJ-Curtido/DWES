@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ bar.nombre }} — De tapeo por Cádiz{% endblock %}
+
+{% block contenido %}
+<!-- El que ponemso safe no escapa el texto, entonces a la hora de las comillas pueden romper el programa, y las etiquetas hacen su efecto -->
+<h1>Escapado: {{ bar.nombre }}</h1>
+<h1>Sin escapar: {{ bar.nombre|safe }}</h1>
+<p>Barrio: {{ bar.barrio }}</p>
+<p>Especialidad: {{ bar.especialidad }}</p>
+<p>Precio medio: {{ bar.precio }} €</p>
+<p>Fundado en {{ bar.fundado }}</p>
+{% if bar.precio <= 20 %}
+    <p>Bar económico.</p>
+{% else %}
+    <p>Para darse un homenaje.</p>
+{% endif %}
+<p><a href="{% url 'listado' %}">Volver al listado</a></p>
+{% endblock %}
