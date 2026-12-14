@@ -3,18 +3,45 @@
 {% block titulo %}Bares — De tapeo por Cádiz{% endblock %}
 
 {% block contenido %}
-<h2>General</h2>
-<p>Número total de bares: {{ bares|length }}</p>
+	<h2>General</h2>
+	<p>Número total de bares: {{ bares|length }}</p>
+	<p>Has visitado la portada {{visitas}} ve{{ visitas|pluralize:'z,ces' }}</p>
 
-<h2>Separados por barrio</h2>
-<ul>
-	{% for barrio, total in cantidad.items %}
-		<li>
-			— {{ barrio }}: {{total}}
-		</li>
-		{% empty %}
-			<li>No hay bares (todavía).</li>
-	{% endfor %}
-</ul>
+	<form action="{% url 'elegir_barrio' %}" method="post">
+		{% csrf_token %}
+		<label for="barrio">Tu barrio</label>
+		<select id="barrio" name="barrio">
+			<option value="">Ninguno</option>
+			{% for opcion in barrios %}
+			<option value="{{ opcion }}" {% if opcion == barrio %}selected{% endif %}>
+				{{ opcion }}
+			</option>
+			{% endfor %}
+		</select>
+		<button type="submit">Recordar</button>
+	</form>
+
+	{% if barrio %}
+		<h2>Bares del barrio <{{ barrio }}></h2>
+		<p>Número total de bares en <{{ barrio }}>: {{ bares_barrio|length }}</p>
+		<ul>
+			{% for bar in bares_barrio %}
+				<li><a href="{% url 'detalle' bar.id %}">{{ bar.nombre }}</a></li>
+			{% empty %}
+				<li>No hay bares (todavía).</li>
+			{% endfor %}
+		</ul>
+	{% else %}
+		<h2>Separados por barrio</h2>
+		<ul>
+			{% for barrio, total in cantidad.items %}
+				<li>
+					— {{ barrio }}: {{total}}
+				</li>
+				{% empty %}
+					<li>No hay bares (todavía).</li>
+			{% endfor %}
+		</ul>
+	{% endif %}
 
 {% endblock %}

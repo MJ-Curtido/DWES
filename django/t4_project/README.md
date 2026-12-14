@@ -21,3 +21,13 @@
 	* Explicad en tres líneas por qué una variable global en views.py no sirve para recordar los favoritos de cada visitante. Usad lo que sabéis de la sesión 6 de T3.
 
 	Porque cuando se cambie de navegador o se cierre y se abre el programa, se ejecuta de nuevo con los datos que le lleguen y se pierden todos los datos locales como son la variable global en views.py, en cambio en cookies o en una petición a la BBDD, siempre tendremos ese dato a mano.
+
+- Ejercicio 2 Punto 2 Tema 4.
+	* Quitad max_age de la cookie barrio, elegid un barrio y cerrad el navegador por completo. ¿Sigue ahí al volver? Mirad la columna de caducidad en las herramientas de desarrollo antes y después, y restaurad el max_age.
+
+	No sigue, y cuando miro el tiempo que expira es para la sesión solo.
+
+- Ejercicio 3 Punto 2 Tema 4.
+	* Desde la consola de JavaScript del navegador ejecutad document.cookie. ¿Aparece barrio? ¿Y csrftoken? Explicad la diferencia con la tabla de atributos.
+
+	Aparece solo el csrftoken, porque barrio lo hemos setteado con httponly, entonces no es accesible desde JavaScript.

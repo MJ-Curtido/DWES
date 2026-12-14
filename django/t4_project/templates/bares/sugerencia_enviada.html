@@ -3,6 +3,9 @@
 {% block titulo %} Gracias - De tapeo por Cádiz {% endblock %}
 
 {% block contenido %}
-	<h2>Gracias por la sugerencia</h2>
+	<h1>Gracias por la sugerencia</h1>
+	{% if nombre %}
+		<p>Hemos recibido tu propuesta: {{ nombre }}.</p>
+	{% endif %}
 	<p>Esta guía no registra nada todavía: las altas de verdad llegan con base de datos en T6.</p>
 {% endblock %}
