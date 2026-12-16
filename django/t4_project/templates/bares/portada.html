@@ -6,6 +6,14 @@
 	<h2>General</h2>
 	<p>Número total de bares: {{ bares|length }}</p>
 	<p>Has visitado la portada {{visitas}} ve{{ visitas|pluralize:'z,ces' }}</p>
+	{% if ultimas_visualizaciones|length > 0 %}
+		<h3>Vistos recientemente</h3>
+		<ul>
+			{% for bar in ultimas_visualizaciones %}
+				<li><a href="{% url 'detalle' bar.id %}">{{ bar.nombre }}</a></li>
+			{% endfor %}
+		</ul>
+	{% endif %}
 
 	<form action="{% url 'elegir_barrio' %}" method="post">
 		{% csrf_token %}

@@ -48,6 +48,15 @@ def detalle(request, pk):
     if bar is None:
         raise Http404("No hay ningún bar con ese identificador.")
         #return HttpResponseNotFound("No hay ningún bar con ese identificador.")
+    last_bares = request.session.get('last-bares', [])
+    if bar not in last_bares:
+        if len(last_bares) >= 3:
+            last_bares.pop()
+        last_bares.insert(0, bar)
+        request.session['last-bares'] = last_bares
+    else:
+        last_bares = list(filter(lambda b: b.get('id', '') != bar.get('id', ''), last_bares))
+        last_bares.insert(0, bar)
 
     fav = request.session.get("favorites", [])
 
@@ -121,6 +130,7 @@ def portada(request):
     # El cálculo vive donde se realiza la lógica de cada pantalla, separada del template
     quantity = {}
     barrio = request.COOKIES.get('barrio', '')
+    last_bares = request.session.get('last-bares', [])
 
     for bar in datos.get_bares():
         barrio_temp = bar.get("barrio")
@@ -138,7 +148,8 @@ def portada(request):
         "barrio": barrio,
         "barrios": BARRIOS,
         "cantidad": quantity,
-        "visitas": visitas
+        "visitas": visitas,
+        "ultimas_visualizaciones": last_bares,
     }
 
     respuesta = render(request, "bares/portada.html", context)
