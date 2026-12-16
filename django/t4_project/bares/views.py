@@ -49,14 +49,11 @@ def detalle(request, pk):
         raise Http404("No hay ningún bar con ese identificador.")
         #return HttpResponseNotFound("No hay ningún bar con ese identificador.")
     last_bares = request.session.get('last-bares', [])
-    if bar not in last_bares:
-        if len(last_bares) >= 3:
-            last_bares.pop()
-        last_bares.insert(0, bar)
-        request.session['last-bares'] = last_bares
-    else:
-        last_bares = list(filter(lambda b: b.get('id', '') != bar.get('id', ''), last_bares))
-        last_bares.insert(0, bar)
+    
+    last_bares = list(filter(lambda b: b.get('id', '') != pk, last_bares))
+    last_bares.insert(0, bar)
+    last_bares = last_bares[:3]
+    request.session['last-bares'] = last_bares
 
     fav = request.session.get("favorites", [])
 

@@ -31,3 +31,9 @@
 	* Desde la consola de JavaScript del navegador ejecutad document.cookie. ¿Aparece barrio? ¿Y csrftoken? Explicad la diferencia con la tabla de atributos.
 
 	Aparece solo el csrftoken, porque barrio lo hemos setteado con httponly, entonces no es accesible desde JavaScript.
+
+- Ejercicio 4 Punto 3 Tema 4.
+	* Con curl, enviad a /favoritos/ una cookie sessionid=inventado. ¿Qué responde? ¿Qué diferencia hay con lo que pasaba al inventar la cookie barrio?
+
+	curl -i --cookie "sessionid=inventado" http://127.0.0.1:8000/favoritos/
+	Responde la página de favoritos sin ningún favorito ya que no encuentra la sessionid. La diferencia es que barrio es una cookie normal, entonces si se altera su valor, puede modificar el programa, pero la sessionid, como no se encuentra, Django crea una nueva sencillamente.
