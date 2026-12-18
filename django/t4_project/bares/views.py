@@ -49,9 +49,9 @@ def detalle(request, pk):
         raise Http404("No hay ningún bar con ese identificador.")
         #return HttpResponseNotFound("No hay ningún bar con ese identificador.")
     last_bares = request.session.get('last-bares', [])
-    
-    last_bares = list(filter(lambda b: b.get('id', '') != pk, last_bares))
-    last_bares.insert(0, bar)
+
+    if pk in last_bares: last_bares.remove(pk)
+    last_bares.insert(0, pk)
     last_bares = last_bares[:3]
     request.session['last-bares'] = last_bares
 
@@ -127,7 +127,9 @@ def portada(request):
     # El cálculo vive donde se realiza la lógica de cada pantalla, separada del template
     quantity = {}
     barrio = request.COOKIES.get('barrio', '')
-    last_bares = request.session.get('last-bares', [])
+    last_bares_ids = request.session.get('last-bares', [])
+    print("BAR:", last_bares_ids)
+    last_bares = [datos.get_bar(id) for id in last_bares_ids]
 
     for bar in datos.get_bares():
         barrio_temp = bar.get("barrio")
